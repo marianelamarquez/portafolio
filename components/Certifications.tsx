@@ -1,88 +1,71 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Award, ExternalLink, GraduationCap } from 'lucide-react';
+import { motion } from "framer-motion";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface Certificate {
   title: string;
-  issuer: 'Platzi' | 'Código Facilito';
-  imageUrl?: string;
-  pdfUrl?: string;
+  issuer: "Platzi" | "Código Facilito";
+  pdf: string;
 }
 
-const certificates: Certificate[] = [
-  { title: 'Frontend Developer', issuer: 'Platzi', pdfUrl: '/certifications/diploma-frontend-developer.pdf' },
-  { title: 'Básico de JavaScript', issuer: 'Platzi', pdfUrl: '/certifications/diploma-basico-javascript.pdf' },
-  { title: 'Profesional de JavaScript', issuer: 'Código Facilito', pdfUrl: '/certifications/Certificado - Curso profesional de JavaScript.pdf' },
-  { title: 'Profesional de TypeScript', issuer: 'Código Facilito', pdfUrl: '/certifications/Curso Profesional de typescript.pdf' },
-  { title: 'Herramientas Frontend', issuer: 'Código Facilito', pdfUrl: '/certifications/Certificado - Curso de Herramientas y conceptos Frontend.pdf' },
-  { title: 'CSS', issuer: 'Código Facilito', pdfUrl: '/certifications/Certificado - Curso de CSS.pdf' },
-  { title: 'Python Profesional', issuer: 'Código Facilito', pdfUrl: '/certifications/Certificado - Curso de Python Profesional.pdf' },
-  { title: 'Vue 3', issuer: 'Código Facilito', pdfUrl: '/certifications/Certificado - Curso Profesional de Vue 3.pdf' },
-  { title: 'Power BI', issuer: 'Código Facilito', pdfUrl: '/certifications/Curso de Power BI.pdf' },
-  { title: 'GitHub', issuer: 'Código Facilito', pdfUrl: '/certifications/Certificado - Curso a fondo de GitHub.pdf' },
-  { title: 'Comunicación Asertiva', issuer: 'Platzi', pdfUrl: '/certifications/diploma-comunicacion-asertiva-2021.pdf' },
-  { title: 'Bootcamp Bases de Datos Azure', issuer: 'Código Facilito', pdfUrl: '/certifications/Certificado - Bootcamp de Bases de Datos en la nube con Azure.pdf' },
+const CERTS: Certificate[] = [
+  { title: "Frontend Developer", issuer: "Platzi", pdf: "/certifications/diploma-frontend-developer.pdf" },
+  { title: "TypeScript", issuer: "Código Facilito", pdf: "/certifications/Curso Profesional de typescript.pdf" },
+  { title: "JavaScript Pro", issuer: "Código Facilito", pdf: "/certifications/Certificado - Curso profesional de JavaScript.pdf" },
+  { title: "JavaScript", issuer: "Platzi", pdf: "/certifications/diploma-basico-javascript.pdf" },
+  { title: "Frontend Tools", issuer: "Código Facilito", pdf: "/certifications/Certificado - Curso de Herramientas y conceptos Frontend.pdf" },
+  { title: "Vue 3", issuer: "Código Facilito", pdf: "/certifications/Certificado - Curso Profesional de Vue 3.pdf" },
+  { title: "CSS", issuer: "Código Facilito", pdf: "/certifications/Certificado - Curso de CSS.pdf" },
+  { title: "Python Pro", issuer: "Código Facilito", pdf: "/certifications/Certificado - Curso de Python Profesional.pdf" },
+  { title: "Azure Databases", issuer: "Código Facilito", pdf: "/certifications/Certificado - Bootcamp de Bases de Datos en la nube con Azure.pdf" },
+  { title: "Power BI", issuer: "Código Facilito", pdf: "/certifications/Curso de Power BI.pdf" },
+  { title: "GitHub", issuer: "Código Facilito", pdf: "/certifications/Certificado - Curso a fondo de GitHub.pdf" },
+  { title: "Assertive Comm.", issuer: "Platzi", pdf: "/certifications/diploma-comunicacion-asertiva-2021.pdf" },
 ];
 
-import { useLanguage } from "@/context/LanguageContext";
+const STYLES = [
+  "text-green border-green rotate-[-4deg] rounded-full",
+  "text-[#2f5d8a] border-[#2f5d8a] rotate-[3deg] rounded-xl",
+  "text-[#9a3b2e] border-[#9a3b2e] rotate-[-2deg] rounded-md",
+  "text-ink border-ink rotate-[5deg] rounded-full",
+];
 
 const Certifications = () => {
   const { t } = useLanguage();
 
   return (
-    <section className="py-10 bg-zinc-50 dark:bg-zinc-900/50">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">{t.education.title}</h2>
-          <p className="text-muted-foreground">{t.education.subtitle}</p>
-        </div>
+    <section className="border-t border-line bg-paper-2/60 py-20 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-green-2">{t.certs.kicker}</p>
+        <h2 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">{t.certs.title}</h2>
 
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="max-w-3xl mx-auto bg-primary/5 border border-primary/20 rounded-3xl p-8 mb-16 flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-6"
-        >
-          <div className="w-16 h-16 bg-primary/10 text-primary rounded-2xl flex items-center justify-center shrink-0 mx-auto md:mx-0">
-            <GraduationCap className="w-8 h-8" />
-          </div>
-          <div>
-            <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-2 text-justify md:text-left">{t.education.degree}</h3>
-            <p className="text-lg text-zinc-700 dark:text-zinc-300 text-justify md:text-left">{t.education.university}</p>
-            <span className="inline-block mt-3 text-sm font-semibold bg-primary/10 text-primary px-3 py-1 rounded-full text-center">
-              {t.education.graduated}
-            </span>
-          </div>
-        </motion.div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {certificates.map((cert, index) => (
-            <motion.a
-              key={cert.title + index}
-              href={cert.pdfUrl || "#"}
-              target={cert.pdfUrl ? "_blank" : undefined}
-              rel={cert.pdfUrl ? "noopener noreferrer" : undefined}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.05 }}
+        <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
+          {CERTS.map((c, i) => (
+            <motion.li
+              key={c.pdf}
+              initial={{ opacity: 0, scale: 1.4 }}
+              whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              className={`group bg-white dark:bg-zinc-800 p-6 rounded-2xl border border-zinc-100 dark:border-zinc-700 hover:border-primary/30 transition-all hover:shadow-lg flex flex-col ${!cert.pdfUrl && 'opacity-70 grayscale'}`}
+              transition={{ duration: 0.3, delay: (i % 6) * 0.06, ease: "easeOut" }}
+              className="flex justify-center"
             >
-              <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4 text-primary group-hover:scale-110 transition-transform">
-                <Award className="w-6 h-6" />
-              </div>
-              <h4 className="font-bold mb-1 leading-tight">{cert.title}</h4>
-              <p className="text-sm text-muted-foreground mb-4">{cert.issuer}</p>
-              
-              <div className="mt-auto flex items-center justify-between text-xs font-semibold text-zinc-400 group-hover:text-primary transition-colors">
-                <span>{cert.pdfUrl ? t.education.view_cert : t.education.pending}</span>
-                {cert.pdfUrl && <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />}
-              </div>
-            </motion.a>
+              <a
+                href={encodeURI(c.pdf)}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`${t.certs.view}: ${c.title} · ${c.issuer}`}
+                className={`group flex aspect-square w-full max-w-[9.5rem] flex-col items-center justify-center border-[2.5px] border-double p-3 text-center opacity-85 mix-blend-multiply transition-all hover:rotate-0 hover:opacity-100 ${STYLES[i % STYLES.length]}`}
+              >
+                <span className="font-mono text-[9px] uppercase tracking-[0.2em] opacity-75">{c.issuer}</span>
+                <span className="mt-1 font-display text-sm leading-tight font-bold uppercase">{c.title}</span>
+                <span className="mt-1 font-mono text-[9px] tracking-[0.2em] opacity-60 group-hover:opacity-100">
+                  ✓ {t.certs.view}
+                </span>
+              </a>
+            </motion.li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

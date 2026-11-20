@@ -1,68 +1,180 @@
 import { Translations } from "./en";
 
 export const es: Translations = {
+  nav: {
+    projects: "Proyectos",
+    experience: "Itinerario",
+    stack: "Stack",
+    contact: "Contacto",
+  },
   hero: {
-    badge: "Disponible para nuevos proyectos",
-    title: "Marianela Márquez",
-    subtitle: "Ingeniería de Sistemas | ",
-    role: "Desarrolladora Frontend & Mobile",
-    description: "Ingeniera de Sistemas con experiencia en desarrollo Web y QA. Soy una persona proactiva y entusiasta por construir aplicaciones web utilizando tecnologías actualizadas, que no le teme a los desafíos y no se rinde fácilmente. Mi objetivo es siempre mejorar mis habilidades a través de la experiencia, así que nunca dejo de aprender.",
-    cv_button: "Descargar CV",
-    cv_download_prompt: "Elige el idioma:",
-    cv_spanish: "🇻🇪 Español",
-    cv_english: "🇺🇸 Inglés",
-    wa_button: "WhatsApp",
-  },
-  experience: {
-    title: "Experiencia",
-    back9: {
-      role: "QA & Frontend Developer",
-      company: "Back 9",
-      date: "Agosto 2025 - Actualidad",
-      description: "Lideré la arquitectura de la aplicación iOS/Android en React Native y Expo Go, asegurando la sincronización en tiempo real con el motor de reservas. Rediseñé la UX de El GoodTrip, logrando un incremento en ventas de 1 boleto cada 3 días a 3 boletos diarios en el segundo mes. Implementé herramientas como Cursor y Lovable para acelerar el desarrollo del MVP mobile y un Dashboard administrativo, integrando 4 APIs clave (disponibilidad, pagos y autenticación). Además, ejecuté pruebas QA en las apps de Avior y Rutaca, corrigiendo errores críticos de lógica en reservas y estandarizando validaciones bajo normativas GDS."
+    status: "Disponible para remoto",
+    eyebrow: "Desarrolladora Frontend & Mobile",
+    headline_1: "Antes vendía boletos aéreos.",
+    headline_2: "Ahora construyo las apps que los venden.",
+    intro:
+      "Ingeniera de Sistemas construyendo productos de venta de boletos aéreos en producción con React Native, Next.js, TypeScript y Node.js. Seis años en la industria de viajes y una base en QA me permiten entender tanto el código como el negocio: GDS, aerolíneas, emisión y pagos.",
+    pass: {
+      title: "Pase de abordar",
+      passenger: "Pasajera",
+      from: "Origen",
+      to: "Destino",
+      from_code: "VIAJES",
+      to_code: "CÓDIGO",
+      from_city: "Agente de viajes",
+      to_city: "Frontend & Mobile Dev",
+      since: "Desde",
+      gate: "Puerta",
+      gate_value: "Remoto",
+      seat: "Asiento",
+      seat_value: "React Native",
+      class: "Clase",
+      class_value: "Full Stack",
+      base: "Base",
+      base_value: "Lechería, VE",
+      status: "Estado",
+      status_value: "Abordando",
     },
-    organytech: {
-      role: "Quality Assurance (QA)",
-      company: "Organytech Systems, C.A",
-      date: "Junio 2025 - Agosto 2025",
-      description: "Aseguré la máxima calidad del software identificando y documentando de manera proactiva más de 50 defectos y errores críticos en el sistema mediante la gestión de tickets. Mis pruebas exhaustivas garantizaron que cada nueva característica operara exactamente como se esperaba, mejorando la estabilidad general del sistema antes de cada pase a producción."
-    }
+    cv_button: "Descargar CV",
+    cv_es: "Español",
+    cv_en: "Inglés",
+    contact_button: "Hablemos",
   },
-  skills: {
-    title: "Habilidades Técnicas",
-    languages: "Lenguajes y Frameworks",
-    idioms: "Idiomas",
-    spanish: "Español (Nativo)",
-    english: "Inglés (B2 - Upper Intermediate)"
-  },
-  education: {
-    title: "Educación y Certificaciones",
-    subtitle: "Formación continua y especializaciones técnicas.",
-    degree: "Ingeniería de Sistemas",
-    university: "Universidad De Oriente (UDO) Anzoátegui, Venezuela",
-    graduated: "Graduada en Octubre 2024",
-    view_cert: "Ver Comprobante",
-    pending: "Pendiente por subir"
+  board: {
+    title: "Salidas",
+    subtitle: "Números reales de productos que construí y llevé a producción.",
+    col_value: "Métrica",
+    col_label: "Detalle",
+    col_status: "Estado",
+    rows: [
+      { value: "USD 158.7K+", label: "En ventas por los canales de la super app (SDK + white label)", status: "A TIEMPO" },
+      { value: "924", label: "Pasajeros a través de la super app", status: "ATERRIZÓ" },
+      { value: "657", label: "Reservas emitidas a través de la super app", status: "ATERRIZÓ" },
+      { value: "×9", label: "Ventas web tras rediseñar el checkout: 1 boleto cada 3 días → 3 diarios", status: "EN ASCENSO" },
+      { value: "2 DÍAS", label: "Para lanzar una nueva marca white label (hasta 1 semana)", status: "ABORDANDO" },
+      { value: "+177%", label: "En adquisiciones de la app en Google Play", status: "EN ASCENSO" },
+    ],
   },
   projects: {
-    title: "Proyectos Destacados",
-    subtitle: "Una selección de trabajos donde la arquitectura técnica se une con una experiencia de usuario optimizada.",
-    app_mobile: {
-      role: "Mobile Lead & Solo Developer",
-      description: "Lideré el desarrollo integral de la aplicación móvil, asumiendo la responsabilidad total desde la arquitectura técnica y el diseño de la interfaz hasta la programación de funcionalidades críticas y el despliegue en tiendas oficiales."
+    kicker: "Trabajo seleccionado",
+    title: "Proyectos que llegaron a producción",
+    impact: "Impacto",
+    role: "Rol",
+    confidential: "Hecho para un cliente · pantallas confidenciales",
+    sdk_steps: ["Búsqueda", "Reserva", "Pago", "Emisión"],
+    items: {
+      sdk: {
+        title: "SDK de boletería aérea",
+        client: "Super app líder en movilidad y delivery · Venezuela",
+        role: "Equipo de desarrollo de 2",
+        description:
+          "El flujo completo de búsqueda, reserva, pago y emisión en React Native, empaquetado como librería nativa para Android (AAR) e iOS para correr dentro de la super app. Del levantamiento al despliegue en aproximadamente un mes.",
+        metrics: ["USD 90.8K+ en ventas en 2 meses", "433 reservas emitidas", "563 pasajeros"],
+      },
+      whitelabel: {
+        title: "El Good Trip · Web white label",
+        client: "Back 9 · Plataforma en Next.js",
+        role: "Frontend y arquitectura",
+        description:
+          "Construida sobre la web de El Good Trip: cada marca se configura desde base de datos (colores, analítica, encuestas y reglas de negocio). También rediseñé la experiencia de compra y desarrollé los flujos de búsqueda, reserva y pago con Stripe, Zelle y pasarelas nacionales.",
+        metrics: ["Nuevo cliente en 2 días a 1 semana", "De 1 boleto cada 3 días a 3 diarios", "GDS KIU y Sabre"],
+      },
+      app: {
+        title: "El Good Trip · App móvil",
+        client: "iOS y Android · App Store y Google Play",
+        role: "Desarrolladora mobile",
+        description:
+          "App de venta de boletos construida con React Native y Expo, publicada en ambas tiendas, con medición en Firebase Analytics y un dashboard administrativo de ventas, reservas, cancelaciones y usuarios por canal.",
+        metrics: ["USD 23.3K+ en ventas (6 meses)", "157 reservas emitidas", "+52% usuarios activos mensuales"],
+      },
+      medical: {
+        title: "Sistema de citas médicas",
+        client: "Trabajo de grado · Universidad de Oriente",
+        role: "Full stack",
+        description:
+          "Sistema web para automatizar el agendamiento de citas y los registros administrativos en el área de salud, desde el modelo de datos hasta la interfaz.",
+        metrics: ["−50% en tiempo de agendamiento en pruebas con usuarios"],
+      },
     },
-    web_platform: {
-      role: "Frontend & QA",
-      description: "Responsable del mantenimiento evolutivo del frontend, implementando nuevas funcionalidades y optimizando la interfaz. Especializada en asegurar la calidad mediante pruebas QA y mejora continua del código."
+    links: {
+      appstore: "App Store",
+      playstore: "Google Play",
+      web: "Visitar web",
+      github: "GitHub",
     },
-    medical_system: {
-      role: "Full stack",
-      description: "Desarrollo Full Stack integral realizado como tesis de grado. Construí la arquitectura completa, desde la lógica del servidor y bases de datos hasta la interfaz de usuario, automatizando los procesos de gestión de citas y operaciones clínicas."
-    },
-    achievement: "Logro:",
-    visit_web: "Visitar Web"
+  },
+  itinerary: {
+    kicker: "Itinerario",
+    title: "La ruta hasta ahora",
+    subtitle: "Cada tramo aportó algo que el siguiente necesitaba.",
+    now: "Ahora",
+    legs: [
+      {
+        code: "BK9",
+        role: "Full Stack Developer · enfoque Frontend & Mobile",
+        company: "Back 9 · El Good Trip",
+        date: "Ago 2025 — Actualidad",
+        points: [
+          "SDK de reservas para una super app venezolana líder, plataforma white label en Next.js y la app móvil de El Good Trip.",
+          "Co-diseñé la arquitectura de los productos y la integración con los GDS KIU y Sabre (Avior, Rutaca, Avianca, LATAM, American Airlines, Iberia, Turkish Airlines…).",
+          "Dashboard administrativo de ventas, reservas y pasajeros por canal; medición con Firebase Analytics y Google Tag Manager.",
+          "Pruebas funcionales en las apps de Avior y Rutaca, corrigiendo errores críticos de lógica en reservas y estandarizando validaciones GDS.",
+        ],
+      },
+      {
+        code: "ORG",
+        role: "QA Analyst",
+        company: "Organytech Systems, C.A.",
+        date: "Jun 2025 — Ago 2025",
+        points: [
+          "Ejecuté casos de prueba manuales sobre nuevas funcionalidades y documenté más de 50 defectos antes de su paso a producción.",
+          "Seguimiento de cada defecto desde su detección hasta su cierre junto al equipo de desarrollo en ClickUp.",
+        ],
+      },
+      {
+        code: "VTR",
+        role: "Agente de Viajes",
+        company: "Vision Travel",
+        date: "Jul 2017 — Ene 2024",
+        points: [
+          "Diseñé más de 300 itinerarios personalizados con 95% de satisfacción.",
+          "Gestioné reservas aéreas, cambios y soporte durante el viaje: el conocimiento de negocio detrás de mis productos de boletería.",
+        ],
+      },
+      {
+        code: "UDO",
+        role: "Ingeniería de Sistemas",
+        company: "Universidad de Oriente · Anzoátegui",
+        date: "2016 — 2024",
+        points: ["Trabajo de grado: sistema full stack de citas médicas en Python y Django."],
+      },
+    ],
+  },
+  stack: {
+    kicker: "Equipaje de mano",
+    title: "Las herramientas con las que viajo",
+    groups: [
+      { name: "Frontend y Mobile", items: ["React Native", "Expo", "React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS"] },
+      { name: "Backend y datos", items: ["Node.js", "Python", "Django", "MongoDB", "SQL"] },
+      { name: "Integraciones", items: ["APIs REST", "Stripe", "Zelle", "Pasarelas nacionales", "KIU", "Sabre"] },
+      { name: "QA", items: ["Pruebas funcionales", "Pruebas de regresión", "Casos de prueba", "Seguimiento de defectos", "ClickUp", "Notion"] },
+      { name: "Herramientas", items: ["Git", "GitHub", "Postman", "MongoDB Compass", "Google Tag Manager", "Firebase Analytics", "Vercel", "Adobe Illustrator"] },
+    ],
+    languages_title: "Idiomas",
+    languages: ["Español · Nativo", "Inglés · B2 Upper Intermediate (EF SET)"],
+  },
+  certs: {
+    kicker: "Sellos del pasaporte",
+    title: "Certificaciones",
+    view: "Ver",
+  },
+  contact: {
+    kicker: "Última llamada",
+    title: "¿Tienes un producto que necesita despegar?",
+    text: "Estoy abierta a roles remotos de desarrollo frontend y mobile, sobre todo en productos donde la lógica de negocio importa tanto como la interfaz.",
+    email: "Enviar un correo",
   },
   footer: {
-    rights: "© {year} Marianela Márquez"
-  }
+    built: "Diseñado y desarrollado con Next.js",
+  },
 };

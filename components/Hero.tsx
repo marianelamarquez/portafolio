@@ -1,162 +1,180 @@
-import { motion, AnimatePresence } from 'framer-motion';
-import Button from './Button';
-import { MessageCircle, FileDown, ChevronDown } from 'lucide-react';
-import { useState, useRef, useEffect } from 'react';
+"use client";
 
-
-const GithubIcon = ({ className }: { className?: string }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.24c3-.34 6-1.53 6-6.76a5.5 5.5 0 0 0-1.5-3.89C18.8 3.8 18.9 3 18.5 3c0 0-1.2-.4-3.9 1.4a13.3 13.3 0 0 0-7 0C4.9 2.6 3.7 3 3.7 3c-.4.8-.3 1.8-.1 2.11A5.5 5.5 0 0 0 2 9c0 5.23 3 6.42 6 6.76a4.8 4.8 0 0 0-1 3.24v4"></path>
-  </svg>
-);
-
-const LinkedinIcon = ({ className }: { className?: string }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-    <rect x="2" y="9" width="4" height="12"></rect>
-    <circle cx="4" cy="4" r="2"></circle>
-  </svg>
-);
-
+import Image from "next/image";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { ArrowDownToLine, ArrowUpRight, Plane } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+
+const Field = ({ label, value }: { label: string; value: string }) => (
+  <div className="min-w-0">
+    <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">{label}</dt>
+    <dd className="mt-1 truncate font-display text-base font-semibold sm:text-lg">{value}</dd>
+  </div>
+);
 
 const Hero = () => {
   const { t } = useLanguage();
-  const [cvMenuOpen, setCvMenuOpen] = useState(false);
-  const cvRef = useRef<HTMLDivElement>(null);
+  const p = t.hero.pass;
+  const reduce = useReducedMotion();
 
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (cvRef.current && !cvRef.current.contains(e.target as Node)) {
-        setCvMenuOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+  // The plane flies from VIAJES to CÓDIGO as the page scrolls down, and back when scrolling up.
+  const { scrollY } = useScroll();
+  const progress = useSpring(useTransform(scrollY, [0, 480], [0, 100], { clamp: true }), {
+    stiffness: 120,
+    damping: 24,
+  });
+  const planeLeft = useTransform(progress, (v) => `${reduce ? 50 : v}%`);
 
   return (
+    <section id="top" className="relative overflow-hidden pt-28 pb-20 sm:pt-32">
+      <div className="bg-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
 
-    <section className="relative min-h-[90vh] flex items-center justify-center pt-6 z-10">
-      {/* Decorative Background Elements */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 overflow-hidden">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-pink-100/50 rounded-full blur-[100px]" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-100/50 rounded-full blur-[100px]" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[60%] bg-purple-50/30 rounded-full blur-[120px]" />
-      </div>
-
-      <div className="container mx-auto px-6 text-center">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
-          className="inline-block px-4 py-1.5 mb-6 bg-white/50 backdrop-blur-md border border-white rounded-full shadow-sm"
-        >
-          <span className="text-sm font-semibold text-primary">{t.hero.badge}</span>
-        </motion.div>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-5xl md:text-7xl font-bold tracking-tight mb-6"
+          transition={{ duration: 0.6 }}
         >
-          {t.hero.title}
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="text-xl md:text-2xl text-muted-foreground font-medium mb-4"
-        >
-          {t.hero.subtitle}<span className="text-primary">{t.hero.role}</span>
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="max-w-6xl mx-auto text-lg text-zinc-600 dark:text-zinc-400 mb-10 leading-relaxed text-justify"
-        >
-          {t.hero.description}
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="flex flex-wrap justify-center gap-4"
-        >
-          {/* CV Download Dropdown */}
-          <div ref={cvRef} className="relative">
-            <Button
-              variant="primary"
-              size="lg"
-              className="gap-2"
-              onClick={() => setCvMenuOpen((prev) => !prev)}
-            >
-              <FileDown className="w-5 h-5" />
-              {t.hero.cv_button}
-              <ChevronDown
-                className={`w-4 h-4 transition-transform duration-200 ${cvMenuOpen ? 'rotate-180' : ''}`}
-              />
-            </Button>
-
-            <AnimatePresence>
-              {cvMenuOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: -8, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -8, scale: 0.96 }}
-                  transition={{ duration: 0.18 }}
-                  className="absolute top-full mt-2 left-1/2 -translate-x-1/2 z-50 min-w-[200px] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-2xl shadow-xl overflow-hidden"
-                >
-                  <p className="text-[11px] font-semibold text-zinc-400 uppercase tracking-widest px-4 pt-3 pb-1">
-                    {t.hero.cv_download_prompt}
-                  </p>
-
-                  {/* Spanish CV  */}
-                  <a
-                    href="/Curriculum mayo 2026 esp.pdf"
-                    download="CV_Marianela_Marquez_ES.pdf"
-                    onClick={() => setCvMenuOpen(false)}
-                    className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-foreground hover:bg-primary/10 hover:text-primary transition-colors cursor-pointer"
-                  >
-                    <FileDown className="w-4 h-4 shrink-0" />
-                    {t.hero.cv_spanish}
-                  </a>
-
-                  {/* English CV */}
-                  <a
-                    href="/Curriculum mayo 2026 ing.pdf"
-                    download="CV_Marianela_Marquez_EN.pdf"
-                    onClick={() => setCvMenuOpen(false)}
-                    className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-foreground hover:bg-primary/10 hover:text-primary transition-colors cursor-pointer"
-                  >
-                    <FileDown className="w-4 h-4 shrink-0" />
-                    {t.hero.cv_english}
-                  </a>
-
-
-                </motion.div>
-              )}
-            </AnimatePresence>
+          <div className="mb-6 flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.16em]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-green/25 bg-mint/20 px-3 py-1 text-green">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-2 opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-green-2" />
+              </span>
+              {t.hero.status}
+            </span>
+            <span className="text-muted">{t.hero.eyebrow}</span>
           </div>
 
-          <Button variant="outline" size="lg" className="gap-2" onClick={() => window.open('https://wa.me/584248914101', '_blank')}>
-            <MessageCircle className="w-5 h-5" />
-            {t.hero.wa_button}
-          </Button>
-          <Button variant="primary" size="lg" className="gap-2" onClick={() => window.open('https://www.linkedin.com/in/marianela-marquez-623ba52a7/', '_blank')}>
-            <LinkedinIcon className="w-5 h-5" />
-            LinkedIn
-          </Button>
-          <Button variant="outline" size="lg" className="gap-2" onClick={() => window.open('https://github.com/marianelamarquez', '_blank')}>
-            <GithubIcon className="w-5 h-5" />
-            GitHub
-          </Button>
+          <h1 className="max-w-4xl font-display text-[2.6rem] leading-[1.02] font-bold tracking-tight sm:text-6xl lg:text-7xl">
+            <span className="text-muted/70">{t.hero.headline_1}</span>
+            <br />
+            {t.hero.headline_2}
+          </h1>
+
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{t.hero.intro}</p>
         </motion.div>
+
+        {/* Boarding pass */}
+        <motion.article
+          initial={{ opacity: 0, y: 30, rotate: -1.5 }}
+          animate={{ opacity: 1, y: 0, rotate: 0 }}
+          transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-12 flex flex-col overflow-hidden rounded-3xl bg-card shadow-[0_30px_60px_-30px_rgb(16_32_26/0.35)] ring-1 ring-line md:flex-row"
+          aria-label={p.title}
+        >
+          {/* Main body */}
+          <div className="flex-1 p-6 sm:p-8">
+            <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+              <span>{p.title}</span>
+              <span>MM · 2025</span>
+            </div>
+
+            <div className="mt-5 flex items-center gap-4 sm:gap-5">
+              <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-lg ring-1 ring-line sm:h-24 sm:w-[4.8rem]">
+                <Image
+                  src="/marianela.jpg"
+                  alt="Marianela Márquez"
+                  fill
+                  sizes="80px"
+                  priority
+                  unoptimized
+                  className="object-cover"
+                />
+              </div>
+              <div className="min-w-0">
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">{p.passenger}</p>
+                <p className="font-display text-2xl font-bold tracking-tight sm:text-3xl">MÁRQUEZ / MARIANELA</p>
+              </div>
+            </div>
+
+            {/* Route */}
+            <div className="mt-7 grid grid-cols-[auto_1fr_auto] items-end gap-4 sm:gap-6">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">{p.from}</p>
+                <p className="font-display text-[2.1rem] font-bold leading-none tracking-tight sm:text-5xl xl:text-7xl">{p.from_code}</p>
+                <p className="mt-1 text-sm text-muted">{p.from_city}</p>
+              </div>
+
+              <div className="relative mb-8 h-6 sm:mb-9">
+                <div className="absolute inset-x-0 top-1/2 border-t-2 border-dashed border-line" />
+                <div className="absolute inset-y-0 left-0 right-6">
+                  <motion.div className="absolute top-1/2 -translate-y-1/2" style={{ left: planeLeft }}>
+                    <span className="grid h-6 w-6 place-items-center rounded-full bg-green text-paper">
+                      <Plane className="h-3.5 w-3.5" aria-hidden />
+                    </span>
+                  </motion.div>
+                </div>
+              </div>
+
+              <div className="text-right">
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">{p.to}</p>
+                <p className="font-display text-[2.1rem] font-bold leading-none tracking-tight text-green sm:text-5xl xl:text-7xl">{p.to_code}</p>
+                <p className="mt-1 text-sm text-muted">{p.to_city}</p>
+              </div>
+            </div>
+
+            <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-dashed border-line pt-6 sm:grid-cols-3">
+              <Field label={p.since} value="2017" />
+              <Field label={p.gate} value={p.gate_value} />
+              <Field label={p.seat} value={p.seat_value} />
+              <Field label={p.class} value={p.class_value} />
+              <Field label={p.base} value={p.base_value} />
+              <div>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">{p.status}</dt>
+                <dd className="mt-1 inline-block rounded bg-amber px-2 py-0.5 font-mono text-sm font-bold uppercase text-ink">
+                  {p.status_value}
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          {/* Perforation */}
+          <div className="perforation-x h-4 bg-card md:hidden" aria-hidden />
+          <div className="perforation hidden w-4 bg-card md:block" aria-hidden />
+
+          {/* Stub */}
+          <div className="flex flex-col gap-5 bg-green p-6 text-paper sm:p-8 md:w-72">
+            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-paper/70">{p.from_code} → {p.to_code}</div>
+
+            <div className="flex flex-col gap-2">
+              <a
+                href="/cv/CV-Marianela-Marquez-ES.pdf"
+                download
+                className="group flex items-center justify-between rounded-xl bg-paper px-4 py-3 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5"
+              >
+                <span className="flex items-center gap-2">
+                  <ArrowDownToLine className="h-4 w-4" aria-hidden />
+                  {t.hero.cv_button}
+                </span>
+                <span className="font-mono text-xs text-muted">{t.hero.cv_es}</span>
+              </a>
+              <a
+                href="/cv/CV-Marianela-Marquez-EN.pdf"
+                download
+                className="group flex items-center justify-between rounded-xl bg-paper px-4 py-3 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5"
+              >
+                <span className="flex items-center gap-2">
+                  <ArrowDownToLine className="h-4 w-4" aria-hidden />
+                  {t.hero.cv_button}
+                </span>
+                <span className="font-mono text-xs text-muted">{t.hero.cv_en}</span>
+              </a>
+              <a
+                href="#contact"
+                className="flex items-center justify-between rounded-xl border border-paper/30 px-4 py-3 text-sm font-semibold transition-colors hover:bg-paper/10"
+              >
+                {t.hero.contact_button}
+                <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </a>
+            </div>
+
+            <div className="mt-auto rounded-lg bg-paper p-3">
+              <div className="barcode h-12 w-full" aria-hidden />
+              <p className="mt-2 text-center font-mono text-[10px] tracking-[0.3em] text-ink">MM2017·{p.to_code}</p>
+            </div>
+          </div>
+        </motion.article>
       </div>
     </section>
   );

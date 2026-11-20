@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
+
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,8 +19,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Marianela Márquez | Systems Engineer & Frontend Developer",
-  description: "Portfolio profesional de Marianela Márquez, Ingeniera de Sistemas especializada en Desarrollo Frontend, Mobile y QA. Enfoque en optimización de productos y experiencia de usuario.",
+  title: "Marianela Márquez · Frontend & Mobile Developer",
+  description:
+    "Frontend & Mobile Developer (React Native, Next.js, TypeScript) building production flight-booking products. Systems Engineer with a QA background and 6+ years in the travel industry.",
 };
 
 export default function RootLayout({
@@ -26,13 +32,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${bricolage.variable} ${geistSans.variable} ${geistMono.variable} antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">
-        <LanguageProvider>
-          {children}
-        </LanguageProvider>
+      <body className="min-h-screen">
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

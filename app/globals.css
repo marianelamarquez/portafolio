@@ -1,103 +1,125 @@
 @import "tailwindcss";
-@layer base {
-  :root {
-    /* Fondo y Texto Principal */
-    --background: #f9f9fb;
-    --foreground: #09090b;
-    /* Tarjetas y Menús */
-    --card: #ffffff;
-    --card-foreground: #09090b;
-    --popover: #ffffff;
-    --popover-foreground: #09090b;
-    /* COLOR PRINCIPAL (El verde de tu app) */
-    --primary: #7abfa3; 
-    --primary-foreground: #fff5f5;
-    /* Otros Colores */
-    --secondary: #f4f4f5;
-    --secondary-foreground: #18181b;
-    --muted: #f4f4f5;
-    --muted-foreground: #71717a;
-    --accent: #fdf2f8;
-    --accent-foreground: #18181b;
-    --destructive: #ef4444;
-    --destructive-foreground: #ffffff;
-    
-    --border: #e4e4e7;
-    --input: #e4e4e7;
-    --ring: #7abfa3;
-    --radius: 1rem;
-  }
-  .dark {
-    --background: #09090b;
-    --foreground: #f9f9fb;
-    --card: #09090b;
-    --card-foreground: #f9f9fb;
-    --popover: #09090b;
-    --popover-foreground: #f9f9fb;
-    /* COLOR PRINCIPAL EN MODO OSCURO */
-    --primary: #7abfa3;
-    --primary-foreground: #09090b;
-    --secondary: #27272a;
-    --secondary-foreground: #f9f9fb;
-    --muted: #27272a;
-    --muted-foreground: #a1a1aa;
-    --accent: #27272a;
-    --accent-foreground: #f9f9fb;
-    --destructive: #7f1d1d;
-    --destructive-foreground: #f9f9fb;
-    
-    --border: #27272a;
-    --input: #27272a;
-    --ring: #d1d5db;
-  }
+
+:root {
+  --paper: #f4f1ea;
+  --paper-2: #ebe6da;
+  --card: #fbfaf6;
+  --ink: #10201a;
+  --muted: #56645d;
+  --line: #d8d1c1;
+  --green: #0f5132;
+  --green-2: #1e6b47;
+  --mint: #7abfa3;
+  --sky: #8fb7d6;
+  --board: #0d1311;
+  --board-2: #161e1b;
+  --amber: #f2c14e;
+  color-scheme: light;
 }
+
 @theme {
-  /* Aquí conectamos las variables con Tailwind */
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
   --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-sm: calc(var(--radius) - 4px);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-green: var(--green);
+  --color-green-2: var(--green-2);
+  --color-mint: var(--mint);
+  --color-sky: var(--sky);
+  --color-board: var(--board);
+  --color-board-2: var(--board-2);
+  --color-amber: var(--amber);
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
+
 @layer base {
   * {
-    border-color: var(--color-border);
+    border-color: var(--line);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-    font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background: var(--mint);
+    color: var(--ink);
   }
 }
-.pastel-gradient {
-  background: linear-gradient(135deg, #fce4ec 0%, #e3f2fd 50%, #f3e5f5 100%);
+
+/* Subtle paper grain + grid used behind the hero */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(16 32 26 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(16 32 26 / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
-.dark .pastel-gradient {
-  background: linear-gradient(135deg, #1a1a1a 0%, #0f172a 100%);
+
+/* Ticket perforation between pass body and stub */
+.perforation {
+  background-image: radial-gradient(circle, var(--paper) 5px, transparent 5.5px);
+  background-size: 100% 18px;
+  background-position: center;
 }
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
+.perforation-x {
+  background-image: radial-gradient(circle, var(--paper) 5px, transparent 5.5px);
+  background-size: 18px 100%;
+  background-position: center;
 }
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+
+/* Fake barcode */
+.barcode {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 2px,
+    transparent 2px 4px,
+    var(--ink) 4px 5px,
+    transparent 5px 8px,
+    var(--ink) 8px 11px,
+    transparent 11px 12px
+  );
+}
+
+/* Split-flap cell */
+.flap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.05em;
+  height: 1.45em;
+  background: linear-gradient(to bottom, #1d2622 50%, #18201c 50%);
+  border-radius: 3px;
+  color: var(--amber);
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.5);
+}
+.flap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgb(0 0 0 / 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
