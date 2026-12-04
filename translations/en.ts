@@ -3,15 +3,16 @@ export const en = {
     projects: "Projects",
     experience: "Itinerary",
     stack: "Stack",
+    interests: "Interests",
     contact: "Contact",
   },
   hero: {
     status: "Open to remote work",
-    eyebrow: "Frontend & Mobile Developer",
+    eyebrow: "Systems Engineer · Full Stack Developer",
     headline_1: "I used to sell flights.",
     headline_2: "Now I build the apps that sell them.",
     intro:
-      "Systems Engineer building production flight-booking products with React Native, Next.js, TypeScript and Node.js. Six years in the travel industry plus a QA background mean I understand both the code and the business behind it: GDS, airlines, ticketing and payments.",
+      "I'm a Systems Engineer with six years in the travel industry. I work on ticketing products in production with React Native, Next.js, TypeScript and Node.js, and I have a QA background that makes me care about the details. I know the business from the inside —GDS, airlines, ticketing and payments— and I want to keep growing into data, AI and product.",
     pass: {
       title: "Boarding pass",
       passenger: "Passenger",
@@ -20,12 +21,12 @@ export const en = {
       from_code: "TRAVEL",
       to_code: "CODE",
       from_city: "Travel Agent",
-      to_city: "Frontend & Mobile Dev",
+      to_city: "Full Stack Developer",
       since: "Since",
       gate: "Gate",
       gate_value: "Remote",
       seat: "Seat",
-      seat_value: "React Native",
+      seat_value: "Frontend",
       class: "Class",
       class_value: "Full Stack",
       base: "Base",
@@ -153,13 +154,64 @@ export const en = {
     title: "Tools I travel with",
     groups: [
       { name: "Frontend & Mobile", items: ["React Native", "Expo", "React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS"] },
-      { name: "Backend & Data", items: ["Node.js", "Python", "Django", "MongoDB", "SQL"] },
+      { name: "Backend & Data", items: ["Node.js", "Python", "Django", "MongoDB", "SQL", "Power BI"] },
       { name: "Integrations", items: ["REST APIs", "Stripe", "Zelle", "Local payment gateways", "KIU", "Sabre"] },
       { name: "QA", items: ["Functional testing", "Regression testing", "Test cases", "Defect tracking", "ClickUp", "Notion"] },
       { name: "Tools", items: ["Git", "GitHub", "Postman", "MongoDB Compass", "Google Tag Manager", "Firebase Analytics", "Vercel", "Adobe Illustrator"] },
     ],
     languages_title: "Languages",
     languages: ["Spanish · Native", "English · B2 Upper Intermediate (EF SET)"],
+  },
+  interests: {
+    kicker: "Interests",
+    title: "Next stops",
+    subtitle:
+      "Not everything I'm interested in is experience. These are the areas I'd like to explore seriously, even if I haven't held a formal role in them yet.",
+    badge: "On the radar",
+    items: [
+      {
+        key: "data",
+        code: "DAT",
+        title: "Data & BI",
+        description:
+          "I'm drawn to turning data into decisions: dashboards people actually understand, metrics that tell a story and analysis that helps prioritize. I want to learn how to do it with Power BI, SQL and Python.",
+        tags: ["Power BI", "SQL", "Python"],
+      },
+      {
+        key: "ai",
+        code: "AI",
+        title: "AI in product",
+        description:
+          "I'm interested in bringing AI into real products with judgment: automating tasks, assisting people and measuring whether it actually helps — not just bolting on a chatbot.",
+        tags: ["Applied AI", "Automation", "Product"],
+      },
+      {
+        key: "design",
+        code: "UX",
+        title: "Design & UX",
+        description:
+          "I'm interested in caring about experience and visual detail: clear flows, interfaces that feel right and illustration as another way to communicate.",
+        tags: ["UI", "UX", "Illustration"],
+      },
+      {
+        key: "product",
+        code: "PRD",
+        title: "Product & business",
+        description:
+          "I'm interested in understanding why a product works: metrics, experiments and decisions that connect what users need with what the business needs.",
+        tags: ["Metrics", "Strategy", "Experiments"],
+      },
+      {
+        key: "social",
+        code: "SOC",
+        title: "Social impact & health",
+        description:
+          "I'm interested in technology that solves real problems. My medical appointment system was the first step; I want to keep building in health and social impact.",
+        tags: ["Health", "Public good"],
+      },
+    ],
+    note: "If your team works in any of these areas, I'd love to hear about it. I'm also open to bridge roles across development, QA, product and data.",
+    cta: "Let's talk",
   },
   certs: {
     kicker: "Passport stamps",
@@ -169,7 +221,7 @@ export const en = {
   contact: {
     kicker: "Final call",
     title: "Got a product that needs to take off?",
-    text: "I'm open to remote roles in frontend and mobile development, especially products where the business logic is as important as the interface.",
+    text: "I'm open to remote roles in full-stack, frontend/mobile and QA, and to positions where I can learn more about product or data. I like products where business logic matters as much as the interface.",
     email: "Send an email",
   },
   footer: {

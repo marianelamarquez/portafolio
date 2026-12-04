@@ -19,9 +19,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Marianela Márquez · Frontend & Mobile Developer",
+  title: "Marianela Márquez · Full Stack Developer",
   description:
-    "Frontend & Mobile Developer (React Native, Next.js, TypeScript) building production flight-booking products. Systems Engineer with a QA background and 6+ years in the travel industry.",
+    "Systems Engineer building digital products end to end with React Native, Next.js, Node.js and Python. Frontend and mobile focus, a QA background, and a growing interest in data, AI and product.",
 };
 
 export default function RootLayout({
@@ -35,7 +35,7 @@ export default function RootLayout({
       className={`${bricolage.variable} ${geistSans.variable} ${geistMono.variable} antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen">
+      <body className="min-h-screen overflow-x-clip">
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

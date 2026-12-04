@@ -5,15 +5,16 @@ export const es: Translations = {
     projects: "Proyectos",
     experience: "Itinerario",
     stack: "Stack",
+    interests: "Intereses",
     contact: "Contacto",
   },
   hero: {
     status: "Disponible para remoto",
-    eyebrow: "Desarrolladora Frontend & Mobile",
+    eyebrow: "Ingeniera de Sistemas · Full Stack Developer",
     headline_1: "Antes vendía boletos aéreos.",
     headline_2: "Ahora construyo las apps que los venden.",
     intro:
-      "Ingeniera de Sistemas construyendo productos de venta de boletos aéreos en producción con React Native, Next.js, TypeScript y Node.js. Seis años en la industria de viajes y una base en QA me permiten entender tanto el código como el negocio: GDS, aerolíneas, emisión y pagos.",
+      "Ingeniera de Sistemas con seis años en la industria de viajes. Trabajo en productos de boletería en producción con React Native, Next.js, TypeScript y Node.js, y tengo una base de QA que me hace cuidar el detalle. Conozco el negocio por dentro —GDS, aerolíneas, emisión y pagos— y quiero seguir creciendo hacia datos, IA y producto.",
     pass: {
       title: "Pase de abordar",
       passenger: "Pasajera",
@@ -22,12 +23,12 @@ export const es: Translations = {
       from_code: "VIAJES",
       to_code: "CÓDIGO",
       from_city: "Agente de viajes",
-      to_city: "Frontend & Mobile Dev",
+      to_city: "Full Stack Developer",
       since: "Desde",
       gate: "Puerta",
       gate_value: "Remoto",
       seat: "Asiento",
-      seat_value: "React Native",
+      seat_value: "Frontend",
       class: "Clase",
       class_value: "Full Stack",
       base: "Base",
@@ -155,13 +156,64 @@ export const es: Translations = {
     title: "Las herramientas con las que viajo",
     groups: [
       { name: "Frontend y Mobile", items: ["React Native", "Expo", "React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS"] },
-      { name: "Backend y datos", items: ["Node.js", "Python", "Django", "MongoDB", "SQL"] },
+      { name: "Backend y datos", items: ["Node.js", "Python", "Django", "MongoDB", "SQL", "Power BI"] },
       { name: "Integraciones", items: ["APIs REST", "Stripe", "Zelle", "Pasarelas nacionales", "KIU", "Sabre"] },
       { name: "QA", items: ["Pruebas funcionales", "Pruebas de regresión", "Casos de prueba", "Seguimiento de defectos", "ClickUp", "Notion"] },
       { name: "Herramientas", items: ["Git", "GitHub", "Postman", "MongoDB Compass", "Google Tag Manager", "Firebase Analytics", "Vercel", "Adobe Illustrator"] },
     ],
     languages_title: "Idiomas",
     languages: ["Español · Nativo", "Inglés · B2 Upper Intermediate (EF SET)"],
+  },
+  interests: {
+    kicker: "Intereses",
+    title: "Próximas escalas",
+    subtitle:
+      "No todo lo que me interesa es experiencia. Estas son las áreas que me gustaría explorar en serio, aunque todavía no tenga un rol formal en ellas.",
+    badge: "En el radar",
+    items: [
+      {
+        key: "data",
+        code: "DAT",
+        title: "Datos & BI",
+        description:
+          "Me atrae convertir datos en decisiones: dashboards que se entienden, métricas que cuentan una historia y análisis que ayudan a priorizar. Quiero aprender a hacerlo con Power BI, SQL y Python.",
+        tags: ["Power BI", "SQL", "Python"],
+      },
+      {
+        key: "ai",
+        code: "IA",
+        title: "IA aplicada a producto",
+        description:
+          "Me interesa llevar IA a productos reales con criterio: automatizar tareas, asistir a las personas y medir si de verdad aporta, no solo sumar un chatbot.",
+        tags: ["IA aplicada", "Automatización", "Producto"],
+      },
+      {
+        key: "design",
+        code: "UX",
+        title: "Diseño & UX",
+        description:
+          "Me interesa cuidar la experiencia y el detalle visual: flujos claros, interfaces que se sienten bien y la ilustración como otra forma de comunicar.",
+        tags: ["UI", "UX", "Ilustración"],
+      },
+      {
+        key: "product",
+        code: "PRD",
+        title: "Producto & negocio",
+        description:
+          "Me interesa entender por qué un producto funciona: métricas, experimentos y decisiones que conectan lo que necesita el usuario con lo que necesita el negocio.",
+        tags: ["Métricas", "Estrategia", "Experimentos"],
+      },
+      {
+        key: "social",
+        code: "SOC",
+        title: "Impacto social & salud",
+        description:
+          "Me interesa la tecnología que resuelve problemas reales. Mi sistema de citas médicas fue el primer paso; quiero seguir construyendo en salud e impacto social.",
+        tags: ["Salud", "Bien común"],
+      },
+    ],
+    note: "Si tu equipo trabaja en alguna de estas áreas, me encantaría escuchar. También estoy abierta a roles puente entre desarrollo, QA, producto y datos.",
+    cta: "Hablemos",
   },
   certs: {
     kicker: "Sellos del pasaporte",
@@ -171,7 +223,7 @@ export const es: Translations = {
   contact: {
     kicker: "Última llamada",
     title: "¿Tienes un producto que necesita despegar?",
-    text: "Estoy abierta a roles remotos de desarrollo frontend y mobile, sobre todo en productos donde la lógica de negocio importa tanto como la interfaz.",
+    text: "Estoy abierta a roles remotos de desarrollo full stack, frontend/mobile y QA, y a posiciones donde pueda aprender más de producto o datos. Me gustan los productos donde la lógica de negocio importa tanto como la interfaz.",
     email: "Enviar un correo",
   },
   footer: {

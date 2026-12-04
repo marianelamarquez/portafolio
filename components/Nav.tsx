@@ -10,6 +10,7 @@ const Nav = () => {
     { href: "#projects", label: t.nav.projects },
     { href: "#itinerary", label: t.nav.experience },
     { href: "#stack", label: t.nav.stack },
+    { href: "#interests", label: t.nav.interests },
     { href: "#contact", label: t.nav.contact },
   ];
 
@@ -25,12 +26,12 @@ const Nav = () => {
           </span>
         </a>
 
-        <ul className="hidden items-center gap-7 md:flex">
+        <ul className="hidden items-center gap-5 md:flex lg:gap-7">
           {links.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
-                className="font-mono text-xs uppercase tracking-[0.14em] text-muted transition-colors hover:text-green"
+                className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted transition-colors hover:text-green lg:text-xs"
               >
                 {l.label}
               </a>
